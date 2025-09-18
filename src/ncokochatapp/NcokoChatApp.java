@@ -83,6 +83,5 @@ public class NcokoChatApp {
  
 }
 
-
-//ERRORS - ASK SAM J
-// DOES NOT DISPLAY ERROR WHEN WRONG USERNAME IS ENTERED, IT JUST GOES TO THE 'ENTER PASSWORD..' LINE
+//GITHUB REPOSITORY 
+// https://github.com/KhanyiHttps/ChatApp.git
