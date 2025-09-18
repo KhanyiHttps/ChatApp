@@ -76,9 +76,9 @@ public class NcokoChatApp {
             }
         }
         //END OF WHILE LOOP
-        
+         input.close();  
     }
-    
+ 
 }
 
 

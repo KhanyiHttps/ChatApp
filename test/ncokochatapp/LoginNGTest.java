@@ -33,16 +33,24 @@ public class LoginNGTest {
      * Test of checkPasswordComplexity method, of class Login.
      */
     @Test
-    public void testCheckPasswordComplexity() {
+    public void testValidCheckPasswordComplexity() {
          Assert.assertTrue(method.checkPasswordComplexity("Khanyi@123"));
+    }
+    @Test
+    public void testInvalidCheckPasswordComplexity() {
+         Assert.assertFalse(method.checkPasswordComplexity("Khanyi"));
     }
 
     /**
      * Test of checkCellNumber method, of class Login.
      */
     @Test
-    public void testCheckCellNumber() {
+    public void testValidCheckCellNumber() {
          Assert.assertTrue(method.checkCellNumber("+27786541243"));
+    }
+    @Test
+    public void testInvalidCheckCellNumber() {
+         Assert.assertFalse(method.checkCellNumber("0832612876"));
     }
 
     /**
