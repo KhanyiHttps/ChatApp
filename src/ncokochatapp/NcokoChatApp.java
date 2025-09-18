@@ -18,7 +18,9 @@ public class NcokoChatApp {
         Scanner input = new Scanner(System.in);
         Login method = new Login();
 
-      int option =0;
+        System.out.println("Press 1 to access app");
+      int option = input.nextInt();
+      
 
         while (option !=3) {
             System.out.println("\n======================= Hello there, Welcome to iNcoko chat app ===================================");
@@ -27,10 +29,10 @@ public class NcokoChatApp {
             System.out.println("2. Login");
             System.out.println("3. Exit");
            
-            int choice = input.nextInt(); //allows user to enter input
+            option = input.nextInt(); //allows user to enter input
             input.nextLine(); // 
 
-            switch (choice) {
+            switch (option) {
                 case 1: // Registration
                     System.out.println("\n=== Register ===");
                     System.out.print("Enter a username that is <= 5 charactrs long and contains an underscore ('_'): ");
