@@ -67,7 +67,7 @@ public class NcokoChatApp {
                     if (success){
                         System.out.println("Login successful! Welcome, " + loginUser);
                         Message msgFeature = new Message(); //creating an instance and object of the Messag class
-                        msgFeature.sendMessage(); //calling the messaging method
+                        msgFeature.messageFeatures(); //calling the  method that will open the menu
 
                     } else{
                         System.out.println("Login failed! Invalid username or password."   );

@@ -42,11 +42,49 @@ public class Message {
         
         
     }
-    
+    public void messageFeatures(){
+           JOptionPane.showMessageDialog(null,
+            "Welcome Ncoko Chat App.",
+            "Ncoko",
+            JOptionPane.INFORMATION_MESSAGE);
+
+    int option = 0;
+
+    while (option != 3) {
+        String menuChoice = JOptionPane.showInputDialog("""
+                =============== Ncoko Menu ===============
+                1. Send Messages
+                2. Show recently sent messages
+                3. Quit
+                Enter your choice (1-3):""");
+
+        if (menuChoice == null) return; // exit if user cancels
+        if (!menuChoice.matches("\\d+")) {
+            JOptionPane.showMessageDialog(null, "Please enter a number between 1 and 3.");
+            continue;
+        }
+
+        option = Integer.parseInt(menuChoice);
+
+        switch (option) {
+            case 1:
+                sendMessage(); // calls the sendMessage() method
+                break;
+            case 2:
+                JOptionPane.showMessageDialog(null, "This feature is still being developed (Coming Soon.)");
+                break;
+            case 3:
+                JOptionPane.showMessageDialog(null, "Exiting App. Returning to main menu.");
+                break;
+            default:
+                JOptionPane.showMessageDialog(null, "Invalid option. Try again.");
+        }
+    } //end of msg features
+    }
     //MAIN METHOD
     public void sendMessage(){ //displays message option menu (send, disregard, store)
         
-       JOptionPane.showMessageDialog(null, "Welcome ro iNcoko Messaging!", "Ncoko Chat", JOptionPane.INFORMATION_MESSAGE);
+       JOptionPane.showMessageDialog(null, "Welcome to iNcoko Messaging!", "Ncoko Chat", JOptionPane.INFORMATION_MESSAGE);
        
        String userInput = JOptionPane.showInputDialog("How many messags would you like to send?");
        
