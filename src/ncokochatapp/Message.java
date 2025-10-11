@@ -30,7 +30,17 @@ public class Message {
     
     
     public String createMessageHash(String ID, String message, int counter){ // will create a message hash
-        return ID.hashCode() + "-" + message.hashCode() + "-" + counter;  //Is this the only way?
+        String firstTwo = ID.length() >=2 ? ID.substring(0,2) : ID; //this gets the first two didgits of the ID
+        
+        String[] words = message.trim().split("\\s+"); // this will split the message into words
+        String firstWord = words.length > 0 ? words [0] : "";
+         String lastWord = words.length > 1 ? words[words.length - 1] : firstWord ;
+         
+         String hash = firstTwo + ":" + counter + ":" + firstWord + lastWord;
+         
+         return hash.toUpperCase(); //this converts the hash to all caps
+        
+        
     }
     
     //MAIN METHOD
