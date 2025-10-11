@@ -29,8 +29,8 @@ public class NcokoChatApp {
             System.out.println("========================== Please choose an option ========================");
             System.out.println("1. Register");
             System.out.println("2. Login");
-            System.out.println("3. Start Chatting"); // added this to integrat the messages feature
-            System.out.println("4. Exit");
+             // added this to integrat the messages feature
+            System.out.println("3. Exit");
            
             option = input.nextInt(); //allows user to enter input
             input.nextLine(); // 
@@ -65,23 +65,15 @@ public class NcokoChatApp {
                     
                     if (success){
                         System.out.println("Login successful! Welcome, " + loginUser);
-                        successfulLogin = true; 
+                        messages msgFeature = new messages();
+                        msgFeature.messageFeautures();
                     } else{
                         System.out.println("Login failed! Invalid username or password."   );
                     }
                      
                     break;
-                 case 3: //sending messages
-                     if (!successfulLogin){
-                         System.out.println("Please login to send Messages"); // if user picks 3 without logging in it will display this message
-                         //IT STOPS AFTER I CHOOSE 3
-                     }else{
-                         System.out.println("Hang in there. You'll start iNcoko soon...");
-                         messagingFeatures(); //ASK SIR - THIS WORKS BUT SHOULDN'T IT SHOW AFTER USER HAS LOGGED IN? IT SHOWS AS ONE OF THE OPTION FROM INITIAL MENU
-                     }
-                    break;
 
-                case 4: // Exit
+                case 3: // Exit
                     System.out.println("Exiting the application. Bye!");
           
                     break;
@@ -94,60 +86,33 @@ public class NcokoChatApp {
          input.close();  
          
     }
-    private static void messagingFeatures(){ // message features logic
-        Scanner userInput = new Scanner(System.in);
-       boolean appRunning = true;
-       
-       while (appRunning){ //options menu so usr can pick the action they wish to complete
-         String menuMsg = "Welcome to Ncoko Chat App\n"  +
-                          "Plase choose an option\n" +
-                           "1.  Send messages \n" + 
-                           "2. Show recently sent messages \n" + 
-                         "3. Quit" +
-                         "Enter your choice (1-3)";
-         String choice = JOptionPane.showInputDialog(null, menuMsg, "iNcoko Chat App Menu", JOptionPane.QUESTION_MESSAGE);
-       
-         if (choice == null){
-             appRunning = false; //
-             continue; 
-         }
-           switch (choice){
-               case "1": //added th "" to mak it compatible with declaration
-                   sendMessages(); // calling method in the switch
-                   break;
-               case "2":
-                   JOptionPane.showMessageDialog(null, "Coming Soon.."); // this will be displayed because  this feature hasn't been developed yet
-                   break;
-               case "3":
-                   appRunning = false;
-                   break;
-                   default:
-                       JOptionPane.showMessageDialog(null, "Invalid option. Please choose 1, 2, or 3.");
-           }
-           
-        } // end of while loop
-    }
+  
     
-    private static void sendMessages(){
-        String numOfMessages = JOptionPane.showInputDialog("How many messages would you like to send?");
+   // private static void sendMessages(){
+      //  String numOfMessages = JOptionPane.showInputDialog("How many messages would you like to send?");
         
-             if (numOfMessages == null){
-            return;
-        } //end of if statement
-             int numMessages = Integer.parseInt(numOfMessages); //this will convert the string to an integer to avoid variables being incompatible
+        //     if (numOfMessages == null){
+          //  return;
+       // } //end of if statement
+          //   int numMessages = Integer.parseInt(numOfMessages); //this will convert the string to an integer to avoid variables being incompatible
              
-             if (numOfMessages.isEmpty() || !numOfMessages.matches("\\d+")){ // makes sure that what user entered is a valid number
-                 JOptionPane.showMessageDialog(null, " Please enter a valid number");
-             }
+          //   if (numOfMessages.isEmpty() || !numOfMessages.matches("\\d+")){ // makes sure that what user entered is a valid number
+           //      JOptionPane.showMessageDialog(null, " Please enter a valid number");
+            // }
+            
+                 
              
-             for (int i = 1; i <= numMessages; i++){
-                 JOptionPane.showMessageDialog(null, "Sending " + i + "of" + numMessages);
+             //for (int i = 1; i <= numMessages; i++){
+             //    JOptionPane.showMessageDialog(null, "Sending " + i + "of" + numMessages);
+        //String recipientCell = JOptionPane.showInputDialog("Enter recipient's cellphon number (+27):");
+       // if (recipientCell == null) continue;
+       // String textMssage = JOptionPane.showInputDialog("nter your message (max 250 characters):");//
         
  
-    }
+    //} //end of for lopp
     }
  
-}
+
 
 //GITHUB REPOSITORY 
 // https://github.com/KhanyiHttps/ChatApp.git
