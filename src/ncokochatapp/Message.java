@@ -53,10 +53,11 @@ public class Message {
     while (option != 3) {
         String menuChoice = JOptionPane.showInputDialog("""
                 =============== Ncoko Menu ===============
+                 Enter your choice (1-3):                                       
                 1. Send Messages
                 2. Show recently sent messages
                 3. Quit
-                Enter your choice (1-3):""");
+               """);
 
         if (menuChoice == null) return; // exit if user cancels
         if (!menuChoice.matches("\\d+")) {
@@ -74,7 +75,7 @@ public class Message {
                 JOptionPane.showMessageDialog(null, "This feature is still being developed (Coming Soon.)");
                 break;
             case 3:
-                JOptionPane.showMessageDialog(null, "Exiting App. Returning to main menu.");
+                JOptionPane.showMessageDialog(null, "Exiting App. Thank you for chatting with us!.");
                 break;
             default:
                 JOptionPane.showMessageDialog(null, "Invalid option. Try again.");
@@ -86,10 +87,10 @@ public class Message {
         
        JOptionPane.showMessageDialog(null, "Welcome to iNcoko Messaging!", "Ncoko Chat", JOptionPane.INFORMATION_MESSAGE);
        
-       String userInput = JOptionPane.showInputDialog("How many messags would you like to send?");
+       String userInput = JOptionPane.showInputDialog("How many messages would you like to send?");
        
        if (userInput == null || !userInput.matches("\\d+")){
-           JOptionPane.showMessageDialog(null, "Invalid numbr entered");
+           JOptionPane.showMessageDialog(null, "Invalid number entered");
            //return; is this ncssary?
        }
        
@@ -118,7 +119,7 @@ public class Message {
            String[] options = {"Send Message", "Disregard Message", "Store Message"};
            int choice = JOptionPane.showOptionDialog(
                    null,
-                   "Choose an action for this messag:", 
+                   "Choose an action for this message:", 
                    "Message Options",
                    JOptionPane.DEFAULT_OPTION, 
                    JOptionPane.INFORMATION_MESSAGE , 
