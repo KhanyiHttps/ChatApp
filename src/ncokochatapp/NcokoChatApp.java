@@ -5,6 +5,7 @@
 package ncokochatapp;
 import java.util.Scanner;
 import javax.swing.JOptionPane;
+
 /**
  *
  * @author RC_Student_lab
@@ -65,8 +66,9 @@ public class NcokoChatApp {
                     
                     if (success){
                         System.out.println("Login successful! Welcome, " + loginUser);
-                        messages msgFeature = new messages();
-                        msgFeature.messageFeautures();
+                        Message msgFeature = new Message(); //creating an instance and object of the Messag class
+                        msgFeature.sendMessage(); //calling the messaging method
+
                     } else{
                         System.out.println("Login failed! Invalid username or password."   );
                     }

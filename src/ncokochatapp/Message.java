@@ -1,0 +1,157 @@
+package ncokochatapp;
+import javax.swing.*; // imports for all JOpyionPane
+import java.io.*; // imports for fileReader and FileWriter
+import org.json.simple.JSONArray;
+import org.json.simple.JSONObject;
+import org.json.simple.parser.JSONParser;
+import org.json.simple.parser.ParseException;
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+
+/**
+ *
+ * @author RC_Student_Lab
+ */
+public class Message {
+    private static int totalMessages = 0;
+    private static int messageCounter = 0;
+    private static String allMessages = "";
+    
+    public boolean checkMessageID(String messageID){ // this method ensures that the message ID is <= 10 characaters
+     return messageID != null && messageID.length()<= 10;   
+    } //nd of checkmsgID
+    
+    
+    public boolean checkRecipientCell(String cellNumber){ // validation of south african numbr
+      return cellNumber != null && cellNumber.matches("\\+27\\d{9}"); // changed method to boolean
+    } // end of check Cell
+    
+    
+    public String createMessageHash(String ID, String message, int counter){ // will create a message hash
+        return ID.hashCode() + "-" + message.hashCode() + "-" + counter;  //Is this the only way?
+    }
+    
+    //MAIN METHOD
+    public void sendMessage(){ //displays message option menu (send, disregard, store)
+        
+       JOptionPane.showMessageDialog(null, "Welcome ro iNcoko Messaging!", "Ncoko Chat", JOptionPane.INFORMATION_MESSAGE);
+       
+       String userInput = JOptionPane.showInputDialog("How many messags would you like to send?");
+       
+       if (userInput == null || !userInput.matches("\\d+")){
+           JOptionPane.showMessageDialog(null, "Invalid numbr entered");
+           //return; is this ncssary?
+       }
+       
+       int numOfMessages = Integer.parseInt(userInput);
+       
+       for(int i = 1; i <= numOfMessages; i++){
+           
+           messageCounter++;  
+           String messageID = String.valueOf((int) (Math.random()* 1_000_000_000)); //genrates mesageID
+           
+           String recipientNumber = JOptionPane.showInputDialog("Enter the recipient's numbr (+27)");
+           if (recipientNumber == null || !checkRecipientCell(recipientNumber)){
+               JOptionPane.showMessageDialog(null, "Invalid cell number. \nIt must start with '+27' and be 10 digits long.");
+               continue;
+           }
+           
+           String textMessage = JOptionPane.showInputDialog("Enter you message (max 250 characters");
+           if (textMessage == null) return;
+           if (textMessage.length()> 250){
+               JOptionPane.showMessageDialog(null, "Your message exceeds specified charactrs by" + (textMessage.length()- 250) + "characters");
+           }
+           
+           String messageHash = createMessageHash(messageID, textMessage, i);
+           
+           // message actions tha user will pick from
+           String[] options = {"Send Message", "Disregard Message", "Store Message"};
+           int choice = JOptionPane.showOptionDialog(
+                   null,
+                   "Choose an action for this messag:", 
+                   "Message Options",
+                   JOptionPane.DEFAULT_OPTION, 
+                   JOptionPane.INFORMATION_MESSAGE , 
+                   null, options, 
+                   options[0]);
+           
+           String status;  //this is dclaring the status of each message based on the users choices
+           
+           switch(choice){
+               case 0:  //case starts at zero because i used an array to store the options. 0 = send messages etc
+                   status = "Message successfully sent!";
+                   totalMessages++;
+                   allMessages += "MessadeID:" + messageID + "\n"
+                               + "Recipient:" + recipientNumber + "\n"
+                               + "Message:" + textMessage + "\n\n";
+                   break;
+               case 1:
+                   status = "Message disregarded";
+                   break;
+               case 2:
+                   status = "Message stored successfully.";
+                   storeMessage(messageID, recipientNumber, textMessage, messageHash);
+                   break;
+               default:
+                   status = "Action cancelled";
+                   break;
+           }
+           
+           JOptionPane.showMessageDialog(null,
+                   "Message Details: \n=======\n"
+                    + "Message ID: " + messageID + "\n"
+                    + "Message Hash :" + messageHash + "\n"
+                    + "Recipient:" + recipientNumber + "\n"
+                    + "Message" + textMessage + "\n\n"
+                    + status);
+                 
+           
+          } //END OF FOR LOOP
+        JOptionPane.showMessageDialog(null, "Total messages sent: " + totalMessages);
+    }
+    
+    public void printMessages(){ //method displays all the messages that have ben sent so far
+        if (allMessages.isEmpty()){
+            JOptionPane.showMessageDialog(null, "No mssages have been sent yet");
+        } else {
+            JOptionPane.showMessageDialog(null, "Sent Messages: \n\n" + allMessages);
+        }
+    } //end of prntmsg method
+    
+    public int returnTotalMessages(){ // this method returns total number of messages sent so far
+        return totalMessages;
+    }
+    
+    @SuppressWarnings("unchecked")  // tells compiler to ignore warnings
+    public void storeMessage(String ID, String recipient, String message, String hash){
+        JSONParser parser = new JSONParser();
+        JSONArray messageList = new JSONArray();
+
+        try {
+            FileReader reader = new FileReader("storedMessages.json");
+            Object obj = parser.parse(reader);
+            messageList = (JSONArray) obj;
+            reader.close();
+        } catch (IOException | ParseException e) {
+            
+        }
+
+        JSONObject msg = new JSONObject();
+        msg.put("MessageID", ID);
+        msg.put("Recipient", recipient);
+        msg.put("Message", message);
+        msg.put("MessageHash", hash);
+        messageList.add(msg);
+
+        try (FileWriter file = new FileWriter("storedMessages.json")) {
+            file.write(messageList.toJSONString());
+            file.flush();
+            JOptionPane.showMessageDialog(null, "Message saved successfully.");
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(null, "Error saving message.");
+        }
+     
+    }
+}
