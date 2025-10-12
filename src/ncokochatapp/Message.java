@@ -203,4 +203,22 @@ public class Message {
         }
      
     }
+  // Helper methods for unit testing (non-redundant, small and isolated)
+public boolean checkMessageLength(String message) {
+    return message != null && message.length() <= 250;
+}
+
+public String generateMessageID() {
+    return String.valueOf((int)(Math.random() * 1_000_000_000));
+}
+
+public String sendMessageAction(int choice) {
+    switch (choice) {
+        case 0: return "Message successfully sent!";
+        case 1: return "Press 0 to delete message.";
+        case 2: return "Message successfully stored.";
+        default: return "Invalid action.";
+    }
+}
+  
 }

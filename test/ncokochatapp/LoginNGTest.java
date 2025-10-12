@@ -58,6 +58,16 @@ public class LoginNGTest {
      */
     @Test
     public void testRegisterUser() {
+         //  Successful registration
+    String successMsg = method.registerUser("Kha_y", "Khanyi@123", "+27786541243");
+    Assert.assertEquals(successMsg, "Registration successful!", "Valid registration should succeed.");
+
+    // Unsuccessful registration
+    String failMsg = method.registerUser("Khanyi", "Khanyi", "0832612876");
+    Assert.assertTrue(failMsg.contains("Username is not correctly formatted") 
+            || failMsg.contains("Password is not correctly formatted")
+            || failMsg.contains("Cell number is incorrectly formatted"),
+            "Invalid registration should return error messages.");
     }
 
     /**
@@ -65,6 +75,16 @@ public class LoginNGTest {
      */
     @Test
     public void testLoginUser() {
+        method.registerUser("Kha_y", "Khanyi@123", "+27786541243");
+        
+        //successful login
+        boolean loginSuccess = method.loginUser("Kha_y", "Khanyi@123");
+    Assert.assertTrue(loginSuccess, "Login should succeed with correct credentials.");
+
+    // Failed login
+    boolean loginFail = method.loginUser("kh1", "bill");
+    Assert.assertFalse(loginFail, "Login should fail with incorrect credentials.");
+        
     }
     
 }
