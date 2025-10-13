@@ -85,7 +85,7 @@ public class Message {
     //MAIN METHOD
     public void sendMessage(){ //displays message option menu (send, disregard, store)
         
-       JOptionPane.showMessageDialog(null, "Welcome to iNcoko Messaging!", "Ncoko Chat", JOptionPane.INFORMATION_MESSAGE);
+       
        
        String userInput = JOptionPane.showInputDialog("How many messages would you like to send?");
        
@@ -204,7 +204,7 @@ public class Message {
         }
      
     }
-  // Helper methods for unit testing (non-redundant, small and isolated)
+  // Helper methods for unit testing 
 public boolean checkMessageLength(String message) {
     return message != null && message.length() <= 250;
 }
