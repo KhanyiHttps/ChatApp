@@ -1,5 +1,5 @@
 package ncokochatapp;
-import javax.swing.*; // imports for all JOpyionPane
+import javax.swing.*; // imports for all JOptionPane
 import java.io.*; // imports for fileReader and FileWriter
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
@@ -21,7 +21,7 @@ public class Message {
     
     public boolean checkMessageID(String messageID){ // this method ensures that the message ID is <= 10 characaters
      return messageID != null && messageID.length()<= 10;   
-    } //nd of checkmsgID
+    } //nd of checkmsgID //ASK JW
     
     
     public boolean checkRecipientCell(String cellNumber){ // validation of south african numbr
@@ -45,7 +45,7 @@ public class Message {
     public void messageFeatures(){
            JOptionPane.showMessageDialog(null,
             "Welcome Ncoko Chat App.",
-            "Ncoko",
+            "Let's chat!",
             JOptionPane.INFORMATION_MESSAGE);
 
     int option = 0;
@@ -60,12 +60,12 @@ public class Message {
                """);
 
         if (menuChoice == null) return; // exit if user cancels
-        if (!menuChoice.matches("\\d+")) {
+        if (!menuChoice.matches("\\d+")) { //this maks sure the users input is a digit. if user types "hi", it will show an error
             JOptionPane.showMessageDialog(null, "Please enter a number between 1 and 3.");
             continue;
         }
 
-        option = Integer.parseInt(menuChoice);
+        option = Integer.parseInt(menuChoice);// converts int to string
 
         switch (option) {
             case 1:
@@ -131,8 +131,8 @@ public class Message {
            switch(choice){
                case 0:  //case starts at zero because i used an array to store the options. 0 = send messages etc
                    status = "Message successfully sent!";
-                   totalMessages++;
-                   allMessages += "MessadeID:" + messageID + "\n"
+                   totalMessages++; //increment
+                   allMessages += "MessadeID:" + messageID + "\n" //assigned all
                                + "Recipient:" + recipientNumber + "\n"
                                + "Message:" + textMessage + "\n\n";
                    break;
@@ -148,7 +148,7 @@ public class Message {
                    break;
            }
            
-           JOptionPane.showMessageDialog(null,
+           JOptionPane.showMessageDialog(null, /// this display no matter what the user picked
                    "Message Details: \n=======\n"
                     + "Message ID: " + messageID + "\n"
                     + "Message Hash :" + messageHash + "\n"
@@ -158,18 +158,19 @@ public class Message {
                  
            
           } //END OF FOR LOOP
-        JOptionPane.showMessageDialog(null, "Total messages sent: " + totalMessages);
+        
     }
     
     public void printMessages(){ //method displays all the messages that have ben sent so far
         if (allMessages.isEmpty()){
-            JOptionPane.showMessageDialog(null, "No mssages have been sent yet");
+            JOptionPane.showMessageDialog(null, "No messages have been sent yet");
         } else {
             JOptionPane.showMessageDialog(null, "Sent Messages: \n\n" + allMessages);
         }
     } //end of prntmsg method
     
-    public int returnTotalMessages(){ // this method returns total number of messages sent so far
+    public int returnTotalMessages(){ 
+     JOptionPane.showMessageDialog(null, "Total messages sent: " + totalMessages);// this method returns total number of messages sent so far
         return totalMessages;
     }
     
